@@ -31,7 +31,6 @@ A student with a CV that gets no calls, a home baker who is not sure her prices 
 
 Open Book is built like a lending library of people. Providers sit on four shelves (career, creative and software, small business, language). A buyer picks a person, sends a question for a free half hour, pays once the provider accepts, and the money stays held by the payment gateway until the session takes place. If the provider does not show up, the buyer gets every pound back.
 
-This repository is the working prototype that goes with our Group 27 entrepreneurship business plan (module 26CSCI03H). It runs entirely on your machine. There is no database server, no payment provider and no API key: everything is stored in one JSON file.
 
 <p align="center">
   <img src="docs/art/people.svg" alt="Four providers drawn as clothbound books with library pockets" width="100%" />
@@ -221,9 +220,7 @@ The direction was written before any screen was drawn. The full notes are in [`d
 - **Two moments carry the richness.** The shelf on the home page and the slip on each booking. Everything else stays quiet.
 - **Type.** Rubik at 400 and 500.
 - **Colour.** Warm dark neutrals, one accent per role (amber `#f2c66d` for buyers, sage `#9fd0b6` for providers), paper `#f4eddf` and stamp red `#a2412c`.
-- **Buttons.** Solid fills with no glow or gradient. They grow slightly on hover and press in on click.
-- **Motion.** Short and one time only. Nothing loops, and reduced motion turns it off.
-- **Words.** Sentence case and plain language, with no dashes, semicolons or arrows in the interface.
+
 
 ## Not in this prototype
 
@@ -233,9 +230,3 @@ The direction was written before any screen was drawn. The full notes are in [`d
 - Email, SMS or WhatsApp notifications
 - A support desk dashboard (the demo buttons stand in for it)
 
-## Credits
-
-- Group 27, Entrepreneurship module 26CSCI03H
-- Design approach guided by [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0)
-- Icons by [Lucide](https://lucide.dev) (ISC)
-- People, reviews and bookings in the seed data are fictional
