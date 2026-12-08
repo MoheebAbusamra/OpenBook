@@ -1,0 +1,26 @@
+{
+  "name": "openbook",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Open Book MVP: book thirty minutes with someone who has done it",
+  "scripts": {
+    "prepare": "svelte-kit sync",
+    "dev": "vite dev --open",
+    "build": "vite build",
+    "start": "vite build && node serve.js",
+    "preview": "vite preview --open",
+    "reset-data": "node scripts/reset.js"
+  },
+  "devDependencies": {
+    "@lucide/svelte": "^1.89.0",
+    "@sveltejs/adapter-node": "^5.5.8",
+    "@sveltejs/kit": "^2.70.4",
+    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "svelte": "^5.60.2",
+    "vite": "^7.3.8"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
