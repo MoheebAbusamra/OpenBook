@@ -20,16 +20,16 @@
       <h4>Learn</h4>
       <a class="link" href="/how-it-works">How it works</a>
       <a class="link" href="/how-it-works#when-things-go-wrong">Refunds and cancelling</a>
-      <a class="link" href="/for-providers">Offer sessions</a>
+      <a class="link" href="/sessions">My sessions</a>
     </div>
     <div>
       <h4>Support desk</h4>
       <p class="faint small">Sunday to Thursday<br />13:00 to 21:00 Cairo time</p>
-      <form method="POST" action="/demo/reset"><button class="btn btn-sm reset">Reset demo data</button></form>
+      <a class="link small" href="mailto:help@openbook.eg">help@openbook.eg</a>
     </div>
   </div>
   <div class="page base small faint">
-    <span>Open Book prototype, Group 27</span>
+    <span>© 2026 Open Book, Cairo</span>
     <span>No medical, legal or financial advice, therapy or exam help</span>
   </div>
 </footer>
@@ -41,7 +41,6 @@
   .intro p { max-width: 30ch; margin-top: 8px; }
   h4 { font-size: 14px; color: var(--text); font-weight: 500; margin-bottom: 4px; }
   .grid .link { font-size: 15px; }
-  .reset { justify-self: start; margin-top: 8px; }
   .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
   @media (max-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }

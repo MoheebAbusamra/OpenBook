@@ -63,16 +63,16 @@
 
 <section class="page block doors">
   <a href="/explore" class="door">
-    <span class="label">For buyers</span>
+    <span class="label">Start here</span>
     <h2>I have a question</h2>
     <p class="muted">Search by skill, language and time. Read what others said after their session.</p>
     <span class="btn btn-primary">Find someone</span>
   </a>
-  <a href="/for-providers" class="door">
-    <span class="label">For providers</span>
-    <h2>I have experience to share</h2>
-    <p class="muted">Set your price and your hours. Get paid every Thursday to InstaPay or your bank.</p>
-    <span class="btn">Start offering sessions</span>
+  <a href="/sessions" class="door">
+    <span class="label">Already booked</span>
+    <h2>My sessions</h2>
+    <p class="muted">Pay for accepted requests, join your call, and leave a review afterwards.</p>
+    <span class="btn">Open my sessions</span>
   </a>
 </section>
 
@@ -109,7 +109,8 @@
   .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .door { display: grid; gap: 16px; justify-items: start; padding: 48px 40px; border-radius: var(--r-panel); background: var(--card); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: border-color var(--mid) var(--ease); }
   .door:hover { border-color: var(--line-2); }
-  .door:hover .btn { transform: scale(1.04); }
+  .door:hover .btn { transform: scale(1.03); }
+  .door:hover :global(.btn-label) { transform: translateY(calc(-1 * var(--roll))); }
   .door p { max-width: 36ch; }
   .door .btn { margin-top: 16px; }
 

@@ -18,6 +18,7 @@
   <a href="#run-it">Run it</a> ·
   <a href="#demo-accounts">Demo accounts</a> ·
   <a href="#screens">Screens</a> ·
+  <a href="#who-sees-what">Who sees what</a> ·
   <a href="#how-a-booking-works">How a booking works</a> ·
   <a href="#how-the-code-follows-the-business-plan">Business rules</a> ·
   <a href="#design">Design</a>
@@ -48,7 +49,7 @@ npm install
 npm run dev
 ```
 
-The site opens at **http://localhost:5173**. On Windows you can also double click `start.bat`.
+The site opens at **http://localhost:5173** on the log in page. On Windows you can also double click `start.bat`.
 
 | Command | What it does |
 | --- | --- |
@@ -60,7 +61,7 @@ The first request creates `data/db.json` from the seed. Sample dates are generat
 
 ## Demo accounts
 
-Every demo account uses the password **`openbook`**. The login page has one click cards for the two main ones.
+Every demo account uses the password **`openbook`**.
 
 | Role | Email | Good for trying |
 | --- | --- | --- |
@@ -72,7 +73,7 @@ Every demo account uses the password **`openbook`**. The login page has one clic
 
 You can also sign up. A new **buyer** goes straight to Explore. A new **provider** goes through four setup steps and then waits while the support desk checks their evidence. A demo button stands in for that support agent.
 
-Each booking has **demo controls** that move time forward, so you can show what happens after the session, after 12 hours without an answer, or after 24 hours without a reply to a no show report. The **Reset demo data** button in the footer puts everything back.
+Each open booking has **demo controls** at the bottom of its page. They move time forward, so you can show what happens after the session, after 12 hours without an answer, or after 24 hours without a reply to a no show report. The same panel has **Reset all demo data**, which puts everything back.
 
 ## Screens
 
@@ -115,13 +116,27 @@ Each booking has **demo controls** that move time forward, so you can show what 
   </tr>
   <tr>
     <td><b>How it works.</b> Five steps in order. The example slip on the side is stamped as you read.</td>
-    <td><b>Login.</b> Accounts live in the JSON file. The two cards fill in a buyer or a provider.</td>
+    <td><b>Log in.</b> The only door in. The old sage on the password field looks away until you ask him to show it.</td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="docs/screens/mobile.png" alt="Three phone screens: the shelf, the book cards and the borrowing slip" width="88%" />
+  <img src="docs/screens/mobile.png" alt="Three phone screens: log in, the shelf and the borrowing slip" width="88%" />
 </p>
+
+## Who sees what
+
+Nothing is public. Every page except log in and sign up asks you to sign in first, and the page you wanted is remembered so you land there afterwards (a provider's own link survives the trip through sign up).
+
+| | Signed out | Buyer | Provider |
+| --- | --- | --- | --- |
+| Log in, sign up | ✓ | sent home | sent to the studio |
+| Home, Explore, profiles, How it works | sent to log in | ✓ | sent to the studio |
+| Booking and My sessions | sent to log in | ✓ | sent to the studio |
+| Studio (overview, requests, schedule, earnings, listing) | sent to log in | sent home | ✓ |
+| Their own public page | | | ✓ as a preview |
+
+The rules live in one place, `src/lib/server/access.js`, and run in the root layout so they apply to every navigation. Form posts from signed out visitors are refused in `src/hooks.server.js`.
 
 ## How a booking works
 
@@ -150,7 +165,7 @@ Time based rules (expiry, automatic release, automatic refund) run whenever book
 
 Buyers and providers never share a screen. Buyers use the top navigation with a lamp amber accent and see each booking as a paper slip. Providers are sent to `/studio`, a separate layout with a sidebar, a sage accent and their own words for every status. The same booking reads "Paid, money held" to the buyer and "Booked and paid" to the provider.
 
-Route guards in `src/lib/server/guard.js` keep each role on its own side.
+Every page and form action also checks the role on the server (`src/lib/server/guard.js`), so typing a studio address as a buyer, or the other way round, simply sends you back to your own side.
 
 ## How the code follows the business plan
 
@@ -182,11 +197,12 @@ A worked example: a provider charging **EGP 300** costs the buyer **EGP 322.50**
 src/
   app.html                 Rubik font, favicon
   app.css                  design tokens, buttons, forms, custom scrollbar
-  hooks.server.js          reads the session cookie into locals.user
+  hooks.server.js          reads the session cookie, refuses posts from signed out visitors
   lib/
     pricing.js             fees and commission, shared by server and pages
     format.js              dates, money, and the status words for each side
-    components/            Shelf, BookCard, Slip, Nav, Footer, ListingFields
+    motion.js              label roll and press ring for every button
+    components/            Shelf, ShelfArt, BookCard, Slip, PasswordField, AuthShell, Nav, ListingFields
     server/
       store.js             the JSON file, with atomic writes
       seed.js              12 providers, 3 buyers, reviews, sample bookings
@@ -194,7 +210,8 @@ src/
       catalog.js           shelves, search, open slots, profiles
       bookings.js          the booking state machine
       studio.js            provider overview, payouts, listing editor
-      guard.js             keeps buyers and providers on their own side
+      access.js            which pages each role may open
+      guard.js             role checks inside loads and form actions
   routes/
     /                      home with the shelf
     /explore               search and filters
@@ -203,7 +220,7 @@ src/
     /sessions              buyer sessions and the borrowing slip
     /studio                provider studio: overview, requests, schedule, earnings, listing, setup
     /login  /signup        accounts stored in the JSON file
-    /how-it-works  /for-providers
+    /how-it-works
 data/db.json               created on first run, ignored by git
 ```
 
@@ -221,8 +238,9 @@ The direction was written before any screen was drawn. The full notes are in [`d
 - **Two moments carry the richness.** The shelf on the home page and the slip on each booking. Everything else stays quiet.
 - **Type.** Rubik at 400 and 500.
 - **Colour.** Warm dark neutrals, one accent per role (amber `#f2c66d` for buyers, sage `#9fd0b6` for providers), paper `#f4eddf` and stamp red `#a2412c`.
-- **Buttons.** Solid fills with no glow or gradient. They grow slightly on hover and press in on click.
-- **Motion.** Short and one time only. Nothing loops, and reduced motion turns it off.
+- **Buttons.** Solid fills with no glow or gradient. On hover the label rolls up and a copy rolls in from below. On press a thin ring spreads from your finger, like a stamp lifting off paper.
+- **The sage.** The show password toggle is an old bearded philosopher. While the password is hidden he looks politely away (and sneaks a glance if you hover). Ask him to show it and he turns, raises his brows and reads it.
+- **Motion.** Short and one time only: books settle onto the shelf, cards rise into place on Explore, the newest stamp lands on the slip. Nothing loops, and reduced motion turns it off.
 - **Words.** Sentence case and plain language, with no dashes, semicolons or arrows in the interface.
 
 ## Not in this prototype

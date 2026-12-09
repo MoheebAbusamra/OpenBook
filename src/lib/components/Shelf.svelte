@@ -19,7 +19,7 @@
         href="/p/{person.id}"
         class="spine"
         class:on={i === current}
-        style="--c:{SHELF_COLORS[person.topic]}; --h:{heights[i % heights.length]}px; --w:{widths[i % widths.length]}px"
+        style="--i:{i}; --c:{SHELF_COLORS[person.topic]}; --h:{heights[i % heights.length]}px; --w:{widths[i % widths.length]}px"
         onmouseenter={() => (current = i)}
         onfocus={() => (current = i)}
         aria-label="{person.name}, {person.headline}"
@@ -53,10 +53,10 @@
 </div>
 
 <style>
-  .scene { position: relative; display: grid; grid-template-columns: 1fr 260px; grid-template-rows: auto 18px; column-gap: 32px; align-items: end; padding-top: 40px; }
+  .scene { position: relative; display: grid; grid-template-columns: 1fr 260px; grid-template-rows: auto 18px; column-gap: 32px; align-items: end; padding-top: 4px; }
   .light { position: absolute; left: 10%; right: 30%; top: -40px; height: 380px; pointer-events: none;
     background: radial-gradient(ellipse 50% 60% at 50% 30%, rgba(242, 198, 109, 0.16), transparent 70%); }
-  .shelf { position: relative; display: flex; align-items: flex-end; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .shelf { position: relative; display: flex; align-items: flex-end; gap: 4px; padding: 36px 12px 0; overflow-x: auto; scrollbar-width: none; }
   .shelf::-webkit-scrollbar { display: none; }
   .spine {
     position: relative; flex: none; width: var(--w); height: var(--h); border-radius: 4px 4px 2px 2px; text-decoration: none;
@@ -68,7 +68,9 @@
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
     transition: transform var(--mid) var(--ease), filter var(--mid) var(--ease);
     filter: brightness(0.82) saturate(0.9);
+    animation: place 640ms var(--ease) backwards; animation-delay: calc(120ms + var(--i) * 55ms);
   }
+  @keyframes place { from { opacity: 0; translate: 0 -28px; } 55% { opacity: 1; } }
   .spine.on, .spine:focus-visible { transform: translateY(-20px); filter: none; }
   .band { width: 70%; height: 6px; border-top: 1px solid rgba(242, 198, 109, 0.7); border-bottom: 1px solid rgba(242, 198, 109, 0.7); flex: none; }
   .band.bottom { margin-top: auto; }

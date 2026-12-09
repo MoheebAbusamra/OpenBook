@@ -13,5 +13,5 @@
 </a>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 500; font-size: 18px; letter-spacing: -0.01em; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; flex: none; text-decoration: none; color: var(--text); font-weight: 500; font-size: 18px; letter-spacing: -0.01em; }
 </style>

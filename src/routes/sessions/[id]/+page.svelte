@@ -146,7 +146,8 @@
             {/if}
             {#if b.status === 'accepted'}<span class="small faint">Pay above to continue.</span>{/if}
           </form>
-        </details>
+                <form method="POST" action="/demo/reset" class="reset"><button class="btn btn-ghost btn-sm">Reset all demo data</button></form>
+      </details>
       {/if}
     </section>
   </div>
@@ -183,6 +184,7 @@
   .alts a { display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r); background: var(--raised); text-decoration: none; color: var(--text); font-size: 15px; transition: transform var(--fast) var(--ease); }
   .alts a:hover { transform: scale(1.02); }
   .demo { margin-top: 8px; padding-top: 16px; border-top: 1px dashed var(--line-2); }
+  .reset { margin-top: 8px; }
   .demo summary { cursor: pointer; font-size: 14px; color: var(--text-3); }
   .demo summary:hover { color: var(--text); }
   .demo p { margin: 8px 0 12px; }

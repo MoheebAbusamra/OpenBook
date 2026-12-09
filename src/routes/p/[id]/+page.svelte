@@ -77,7 +77,11 @@
         <ul class="slots">
           {#each nextThree as s}<li><span>{dateShort(s)}</span><span>{time(s)}</span></li>{/each}
         </ul>
-        <a class="btn btn-primary btn-lg btn-block" href={bookHref}>Book a session</a>
+        {#if data.user?.role === 'provider'}
+          <span class="btn btn-primary btn-lg btn-block" aria-disabled="true">Buyers book from here</span>
+        {:else}
+          <a class="btn btn-primary btn-lg btn-block" href={bookHref}>Book a session</a>
+        {/if}
       {:else}
         <p class="muted">Fully booked for the next two weeks.</p>
       {/if}

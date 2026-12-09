@@ -84,7 +84,7 @@
 
   {#if data.results.length}
     <div class="grid">
-      {#each data.results as p (p.id)}<BookCard {p} />{/each}
+      {#each data.results as p, i (p.id)}<div class="cell" style="--i:{i}"><BookCard {p} /></div>{/each}
     </div>
   {:else}
     <div class="empty">
@@ -111,6 +111,8 @@
   .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 12px; padding: 20px; border-radius: var(--r-card); background: var(--card); border: 1px solid var(--line); animation: enter var(--mid) var(--ease) both; }
   .count { display: flex; align-items: center; gap: 12px; min-height: 36px; margin: 24px 0 20px; font-size: 15px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(268px, 100%), 1fr)); gap: 40px 24px; }
+  .cell { min-width: 0; display: grid; animation: rise 560ms var(--ease) backwards; animation-delay: calc(min(var(--i), 12) * 45ms); }
+  @keyframes rise { from { opacity: 0; translate: 0 18px; } }
   .empty { display: grid; gap: 12px; justify-items: start; padding: 48px; border-radius: var(--r-panel); border: 1px dashed var(--line-2); }
   @media (max-width: 720px) {
     .top { padding-top: 40px; }

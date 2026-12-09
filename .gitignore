@@ -3,4 +3,3 @@ node_modules/
 build/
 data/db.json
 data/db.json.tmp
-_to_delete/

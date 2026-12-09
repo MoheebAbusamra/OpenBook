@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { login, setSessionCookie } from '$lib/server/auth.js';
 
-const home = (user, next) => (user.role === 'provider' ? '/studio' : next && next.startsWith('/') && !next.startsWith('//') ? next : '/sessions');
+const home = (user, next) => (user.role === 'provider' ? '/studio' : next && next.startsWith('/') && !next.startsWith('//') ? next : '/');
 
 export const load = ({ locals, url }) => {
   if (locals.user) redirect(303, home(locals.user, url.searchParams.get('next')));

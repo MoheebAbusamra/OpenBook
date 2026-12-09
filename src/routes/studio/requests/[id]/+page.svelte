@@ -144,6 +144,7 @@
             <button class="btn btn-sm" name="step" value="support_refund">Support refunds the buyer</button>
           {/if}
         </form>
+              <form method="POST" action="/demo/reset" class="reset"><button class="btn btn-ghost btn-sm">Reset all demo data</button></form>
       </details>
     {/if}
   </aside>
@@ -178,6 +179,7 @@
   .recap { display: grid; gap: 6px; padding: 14px 16px; border-radius: var(--r); background: var(--raised); font-size: 15px; }
   .recapform { display: grid; gap: 12px; }
   .demo { margin-top: 8px; padding-top: 16px; border-top: 1px dashed var(--line-2); }
+  .reset { margin-top: 8px; }
   .demo summary { cursor: pointer; font-size: 14px; color: var(--text-3); }
   .demo-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .act { position: static; } }
