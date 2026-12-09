@@ -3,3 +3,5 @@ node_modules/
 build/
 data/db.json
 data/db.json.tmp
+.vercel/
+_to_delete/

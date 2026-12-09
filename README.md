@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="#run-it">Run it</a> ·
+  <a href="#put-it-online">Put it online</a> ·
   <a href="#demo-accounts">Demo accounts</a> ·
   <a href="#screens">Screens</a> ·
   <a href="#who-sees-what">Who sees what</a> ·
@@ -57,6 +58,19 @@ The site opens at **http://localhost:5173** on the log in page. On Windows you c
 | `npm run reset-data` | Deletes `data/db.json`. Run it with the site stopped and the seed is rebuilt on the next start |
 
 The first request creates `data/db.json` from the seed. Sample dates are generated around today, so there are always open slots and recent activity.
+
+## Put it online
+
+The site is ready for [Vercel](https://vercel.com). On your computer the data lives in `data/db.json`. Vercel has no lasting disk, so there it keeps the same data in a free Upstash Redis database instead.
+
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New**, then **Project**, and import the repository. Keep the detected SvelteKit settings and deploy.
+3. Open the project's **Storage** tab, create an **Upstash for Redis** database on the free plan and connect it to the project. This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+4. Redeploy once (Deployments, the menu on the latest one, **Redeploy**) so the site picks up the database.
+
+The first visit fills the database with the demo data. After that, accounts and bookings stay put between visits and deploys.
+
+The build switches adapters on its own: `svelte.config.js` uses Vercel's adapter when Vercel is building and the Node adapter everywhere else. Without step 3 the site still opens, but it writes to Vercel's temporary folder, so accounts and bookings vanish at random.
 
 ## Demo accounts
 
@@ -203,7 +217,7 @@ src/
     motion.js              label roll and press ring for every button
     components/            Shelf, ShelfArt, BookCard, Slip, PasswordField, AuthShell, Nav, ListingFields
     server/
-      store.js             the JSON file, with atomic writes
+      store.js             the JSON document: a file locally, Upstash Redis on Vercel
       seed.js              12 providers, 3 buyers, reviews, sample bookings
       auth.js              sign up, log in, sessions (scrypt and httpOnly cookies)
       catalog.js           shelves, search, open slots, profiles
@@ -227,7 +241,7 @@ data/db.json               created on first run, ignored by git
 
 **Forms.** Every action is a SvelteKit form action, so the flows work with JavaScript turned off and are enhanced when it is on.
 
-**Dependencies.** SvelteKit, Svelte, Vite, the Node adapter and Lucide icons. Nothing else.
+**Dependencies.** SvelteKit, Svelte, Vite, the Node and Vercel adapters, and Lucide icons. Redis is reached with plain `fetch`, so there is no database driver.
 
 ## Design
 
