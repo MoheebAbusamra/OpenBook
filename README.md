@@ -125,7 +125,7 @@ Each open booking has **demo controls** at the bottom of its page. They move tim
   </tr>
   <tr>
     <td><img src="docs/screens/how-it-works.png" alt="How it works page with a slip that gets stamped while you scroll" /></td>
-    <td><img src="docs/screens/login.png" alt="Login page with one click demo accounts" /></td>
+    <td><img src="docs/screens/login.png" alt="Log in page with the old sage on the password field" /></td>
   </tr>
   <tr>
     <td><b>How it works.</b> Five steps in order. The example slip on the side is stamped as you read.</td>
@@ -136,6 +136,16 @@ Each open booking has **demo controls** at the bottom of its page. They move tim
 <p align="center">
   <img src="docs/screens/mobile.png" alt="Three phone screens: log in, the shelf and the borrowing slip" width="88%" />
 </p>
+
+### When a page is missing
+
+<p align="center">
+  <img src="docs/screens/not-found.png" alt="404 page: an open book with a torn out page stamped Missing, and the old sage looking surprised" width="100%" />
+</p>
+
+A wrong address, or a link to a provider or booking that no longer exists, opens the 404 page. The same old sage from the password field leafs through a book with you: three pages flip, he glances along the shelves, the book stops at a torn stub where the page should be, and a red **Missing** stamp lands. He raises his brows and turns to you. The sequence plays once, about four seconds, and replays from **Look again** or a click on him. With reduced motion turned on it shows the final picture straight away.
+
+The buttons follow who is looking: **Log in** and **Sign up** when signed out, **Go home** and **Explore** for a buyer, **Back to your studio** for a provider. Other errors use the same scene with a **Torn** stamp.
 
 ## Who sees what
 
@@ -148,6 +158,7 @@ Nothing is public. Every page except log in and sign up asks you to sign in firs
 | Booking and My sessions | sent to log in | ✓ | sent to the studio |
 | Studio (overview, requests, schedule, earnings, listing) | sent to log in | sent home | ✓ |
 | Their own public page | | | ✓ as a preview |
+| An address that does not exist | 404 page | 404 page | 404 page |
 
 The rules live in one place, `src/lib/server/access.js`, and run in the root layout so they apply to every navigation. Form posts from signed out visitors are refused in `src/hooks.server.js`.
 
@@ -215,7 +226,7 @@ src/
     pricing.js             fees and commission, shared by server and pages
     format.js              dates, money, and the status words for each side
     motion.js              label roll and press ring for every button
-    components/            Shelf, ShelfArt, BookCard, Slip, PasswordField, AuthShell, Nav, ListingFields
+    components/            Shelf, ShelfArt, BookCard, Slip, PasswordField, Sage, AuthShell, Nav, ListingFields
     server/
       store.js             the JSON document: a file locally, Upstash Redis on Vercel
       seed.js              12 providers, 3 buyers, reviews, sample bookings
@@ -234,6 +245,7 @@ src/
     /studio                provider studio: overview, requests, schedule, earnings, listing, setup
     /login  /signup        accounts stored in the JSON file
     /how-it-works
+    +error.svelte          the 404 page: the sage, the flipping book and the Missing stamp
 data/db.json               created on first run, ignored by git
 ```
 
